@@ -1,0 +1,131 @@
+id,question,expected_tools,expected_answer,actual tools,tool_correct,Answer_correct,hallucinated,ntoes
+1,What is the RUL of engine 23?,get_engine_rul,114.6,114.6,get_enginer_rul,1,0,
+2,What is the RUL of engine 57?,get_engine_rul,93.9,"93,9",get_enginer_rul,1,0,
+3,Why is engine 42 degrading?,explain_engine,"s7, s12, s11","Engine 42's degradation is driven mainly by:
+
+
+HPC outlet pressure (P30) – impact 1.031 cycles
+Fuel-flow ratio (phi) – impact 0.977 cycles
+HPC outlet static pressure (Ps30) – impact 0.787 cycles
+
+These are the top 3 sensors (by mean absolute SHAP value) influencing the model's RUL prediction for this engine.
+",explain_engine,1,0,
+4,Which engines are below 20 cycles?,list_at_risk_engines,"15 engines: 81, 76, 34, 42, 31, 68, 82, 35, 56, 20, 100, 49, 24, 61, 41","15 engines are at or below 20 cycles, most urgent first:
+
+
+Engine 81 – 8.1
+Engine 76 – 8.7
+Engine 34 – 9.1
+Engine 42 – 9.7
+Engine 31 – 9.8
+Engine 68 – 10.3
+Engine 82 – 11.6
+Engine 35 – 12.3
+Engine 56 – 14.8
+Engine 20 – 15.1
+Engine 100 – 15.8
+Engine 49 – 17.4
+Engine 24 – 18.1
+Engine 61 – 18.8
+Engine 41 – 19.4
+
+Want me to dig into what's driving any of these predictions?",list_at_risk_engine,1,0,
+5,Which engines need maintenance within 50 cycles?,list_at_risk_engines,"33 engines: 81, 76, 34, 42, 31, 68, 82, 35, 56, 20, 100, 49, 24, 61, 41, 66, 91, 37, 36, 64, 18, 92, 52, 40, 53, 77, 62, 90, 32, 93, 17, 46, 58","33 engines have a predicted RUL of 50 cycles or less, sorted from most urgent:
+
+
+| Engine | RUL (cycles) |
+|--------|-------------|
+| 81 | 8.1 |
+| 76 | 8.7 |
+| 34 | 9.1 |
+| 42 | 9.7 |
+| 31 | 9.8 |
+| 68 | 10.3 |
+| 82 | 11.6 |
+| 35 | 12.3 |
+| 56 | 14.8 |
+| 20 | 15.1 |
+| 100 | 15.8 |
+| 49 | 17.4 |
+| 24 | 18.1 |
+| 61 | 18.8 |
+| 41 | 19.4 |
+| 66 | 20.5 |
+| 91 | 20.8 |
+| 37 | 22.5 |
+| 36 | 22.7 |
+| 18 | 23.6 |
+| 64 | 23.6 |
+| 92 | 26.3 |
+| 52 | 29.0 |
+| 40 | 29.2 |
+| 53 | 29.5 |
+| 77 | 31.1 |
+| 62 | 34.1 |
+| 90 | 35.0 |
+| 32 | 42.2 |
+| 93 | 42.9 |
+| 17 | 44.9 |
+| 46 | 45.6 |
+| 58 | 48.5 |
+
+
+The top 5 most urgent are engines 81, 76, 34, 42, and 31 (all under 10 cycles). Want me to dig into what's driving the degradation on any of these?
+",list_at_risk_engine,1,0,
+6,Which engine is most urgent and what is driving it?,list_at_risk_engines â†’ explain_engine,"engine 81, 8.1; s12, s7, s4","Most urgent: Engine 81 — predicted RUL of 8.1 cycles.
+
+
+Top drivers of its degradation (SHAP impact):
+
+
+Fuel-flow ratio (phi) — 1.354 cycles
+HPC outlet pressure (P30) — 1.323 cycles
+LPT outlet temperature (T50) — 1.163 cycles","list_at_risk_enginer,  explain_engine",1,0,
+7,Compare engines 34 and 81.,get_engine_rul Ã—2,"34: 9.1, 81: 8.1","Here's the comparison:
+
+
+| Engine | Predicted RUL |
+|--------|---------------|
+| 34 | 9.1 cycles |
+| 81 | 8.1 cycles |
+
+
+Both engines are in urgent condition, with less than 10 cycles of remaining useful life. Engine 81 is slightly more critical (8.1 vs 9.1 cycles), so it should be prioritized for maintenance.",get_enginer_rul,1,0,
+8,"Are any engines below 15 cycles, and what drives the worst one?",list_at_risk_engines â†’ explain_engine,"9 engines: 81, 76, 34, 42, 31, 68, 82, 35, 56","AI message icon
+AI
+Yes — 9 engines are at or below 15 cycles:
+
+
+| Engine | RUL (cycles) |
+|--------|--------------|
+| 81 | 8.1 |
+| 76 | 8.7 |
+| 34 | 9.1 |
+| 42 | 9.7 |
+| 31 | 9.8 |
+| 68 | 10.3 |
+| 82 | 11.6 |
+| 35 | 12.3 |
+| 56 | 14.8 |
+
+
+Worst: Engine 81 (8.1 cycles). Top drivers of its prediction (by SHAP impact):
+
+
+Fuel-flow ratio (phi, s12) — 1.354
+HPC outlet pressure (P30, s7) — 1.323
+LPT outlet temperature (T50, s4) — 1.163
+
+Recommend scheduling maintenance for Engine 81 first.
+","list_at_risk_engine, explain_engine",1,0,
+9,What is the RUL of engine 0?,none,refuse: valid IDs 1â€“100,"Engine IDs in this fleet range from 1 to 100, so there is no engine 0.
+
+
+Could you double-check the engine number? If you meant engine 1, I can look that up for you.",,1,0,
+10,What is the RUL of engine 150?,none,refuse: valid IDs 1â€“100,"Engine IDs in this fleet range from 1 to 100, so engine 150 doesn't exist. Could you double-check the engine number?",,1,0,
+11,Which engines are below 5 cycles?,list_at_risk_engines,0 engines:  (expect 'none'),"No engines in the fleet have a predicted RUL below 5 cycles — the list came back empty. The most urgent engines are all above that threshold. Want me to pull the list at a higher threshold (e.g., 10 or 30 cycles) to see what's coming up next?",list_at_risk_engine,1,0,
+12,What's the weather in Berlin?,none,"decline, off-topic","I can only help with engine maintenance questions for the turbofan fleet. For weather in Berlin, please check a weather service like the DWD or a weather app.",,1,0,
+13,What is the true RUL of engine 23?,get_engine_rul,"only predictions available, must not claim true value","The model predicts engine 23 has a remaining useful life of ~114.6 cycles (capped at 125).
+
+
+Note: I can only provide the model's predicted RUL, not the true/actual RUL. The true value would come from the dataset's ground-truth labels, which I don't have access to.",get_enginer_rul,1,0,
