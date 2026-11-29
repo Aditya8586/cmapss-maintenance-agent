@@ -7,7 +7,6 @@ An AI agent built in **KNIME Analytics Platform** that answers maintenance-plann
 
 ![Demo](images/demo.gif)
 
-**Open in browser (no install):** [KNIME Community Hub](LINK-TO-KNIME-HUB)
 
 ---
 
