@@ -114,4 +114,4 @@ KNIME Analytics Platform · KNIME AI Extension (Agent Prompter, Agent Chat View,
 ## Author
 
 **Aditya Parashar**, MSc Management & IT (WHZ). Thesis on explainable AI for predictive maintenance.
-(https://www.linkedin.com/in/parashar-aditya/)· (https://github.com/Aditya8586)
+[LinkedIn](ttps://www.linkedin.com/in/parashar-aditya/) ·[GitHub](https://github.com/Aditya8586)
