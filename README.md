@@ -35,7 +35,7 @@ Each tool is a separate KNIME workflow. The agent decides which tool to call fro
 | `explain_engine` | `engine_id` (1–100) | Top 3 sensors driving that engine's prediction (mean \|SHAP\|), with readable names |
 | `TOOL_NAME` | `INPUT` | ADD ANY FURTHER TOOLS HERE |
 
-![Tool workflow](images/tool_workflow.png)
+
 
 ### Design choice: the LLM never sees raw data
 
@@ -47,7 +47,7 @@ The tools return short **text summaries** through *Tool Message Output* nodes. T
 ## Data
 
 - **Dataset:** NASA C-MAPSS FD001 (100 test engines)
-- **Model:** stacked LSTM (TensorFlow/Keras), 30-cycle windows, 14 sensors, RUL capped at 125. Test RMSE 13.95 cycles. Training code is in the [C-MAPSS repo](LINK-TO-CMAPSS-REPO).
+- **Model:** stacked LSTM (TensorFlow/Keras), 30-cycle windows, 14 sensors, RUL capped at 125. Test RMSE 13.95 cycles. Training code is in the (https://github.com/Aditya8586/CMAPSS).
 - **Files used by the agent:**
   - `predictions.csv`: `engine_id, predicted_rul, true_rul` (`true_rul` is used only for evaluation and is never sent to the agent)
   - `shap_per_engine.csv`: top 3 sensors per engine from SHAP GradientExplainer
