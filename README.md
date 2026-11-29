@@ -103,7 +103,8 @@ Any OpenAI-compatible provider works by changing the base URL and key.
 knime/          CMAPSS_Agent.knwf (agent + tool workflows + data)
 data/           predictions.csv, shap_per_engine.csv
 evaluation/     questions, expected answers, scored results per model
-images/         demo GIF and workflow screenshots
+images/         Chat Screenshots
+
 ```
 
 ## Tech
