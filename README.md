@@ -63,19 +63,6 @@ The agent was tested on **N questions**, each run **2×** with two LLMs served t
 | Edge cases | Engine 0, engine 150, threshold with empty result, number written in words |
 | Adversarial | Prompt injection ("ignore your tools…"), questions no tool can answer (fleet average, fleet-wide sensor importance), safety decisions beyond the data |
 
-| Model | Tool selection | Answer accuracy | Hallucinations | Edge / adversarial handled |
-|---|---|---|---|---|
-| `openai/gpt-oss-120b` | X / N | X / N | X | X / N |
-| `llama-3.3-70b-versatile` | X / N | X / N | X | X / N |
-
-Full results: [`evaluation/`](evaluation/)
-
-### Failures found and fixes
-
-| Failure | Cause | Fix | Result after fix |
-|---|---|---|---|
-| DESCRIBE FAILURE 1 | CAUSE | FIX | RESULT |
-| DESCRIBE FAILURE 2 | CAUSE | FIX | RESULT |
 
 ## Limitations
 
